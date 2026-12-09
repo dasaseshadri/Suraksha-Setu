@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "files": [
+    {
+      "file": "loss_assessment_lakshmi.png",
+      "sha256": "5b412ec8b733eee6d27621965c3eb4f4a47d5b3874e8b7ee63d950faa98847da",
+      "docType": "LOSS_ASSESSMENT",
+      "family": "F1",
+      "note": "Good scan; fills the missing loss assessment for Lakshmi (3/6 -> 4/6)",
+      "fields": {
+        "policyNumber": "POL001",
+        "name": "Lakshmi Devi",
+        "dateOfLoss": "2026-12-05",
+        "crop": "Paddy",
+        "cause": "Heavy rain",
+        "referenceNumber": "AO-2026-1123"
+      }
+    },
+    {
+      "file": "loss_assessment_blurry.jpg",
+      "sha256": "8d1f12c28efd16c0e19ad8b39919a4b462f68cccf849e1929261aeb18685dad9",
+      "docType": "LOSS_ASSESSMENT",
+      "family": "F1",
+      "note": "Low-quality photo: must be rejected with a retake tip",
+      "fields": {}
+    },
+    {
+      "file": "claim_form_lakshmi.png",
+      "sha256": "246a5fd0a73bdf2b56d9b7db0ccffd002e65ec0f85aae3835dcf121c973a2a3b",
+      "docType": "CLAIM_FORM",
+      "family": "F1",
+      "note": "Good scan; fills the claim form for Lakshmi",
+      "fields": {
+        "policyNumber": "POL001",
+        "name": "Lakshmi Devi",
+        "dateOfLoss": "2026-12-05",
+        "claimedAmount": "45,000"
+      }
+    },
+    {
+      "file": "passbook_ravi.png",
+      "sha256": "b191796acea2b85adbb74ddf64664c30900efd1132449ccc2b7248f4cbe1752b",
+      "docType": "BANK_DETAILS",
+      "family": "F2",
+      "note": "Belongs to Ravi: uploading it as Lakshmi must fail NAME_MATCH and cannot be confirmed",
+      "fields": {
+        "name": "Ravi Kumar",
+        "ifsc": "SBIN0001234",
+        "accountLast4": "4821"
+      }
+    },
+    {
+      "file": "field_photo_flooded.jpg",
+      "sha256": "78343fee499d2afab207106caa0055419e07e6ba0834dc6aacfb730862f909fb",
+      "docType": "SUPPORTING_PHOTOS",
+      "family": "F1",
+      "note": "Supporting photo; upload with type \"Photos of the damage\"",
+      "fields": {}
+    }
+  ]
+}

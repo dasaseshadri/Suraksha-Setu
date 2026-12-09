@@ -39,6 +39,10 @@ build/Release
 
 # Dependency directories
 node_modules/
+
+# Local dev binaries, vector storage and embedding model cache
+.local/
+.venv/
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
@@ -155,3 +159,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Tool markers
+.qdrant-initialized

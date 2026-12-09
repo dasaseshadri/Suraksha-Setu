@@ -1,0 +1,267 @@
+@import 'tailwindcss';
+
+/*
+  SurakshaSetu tokens. Palette from Pochampally ikat and the paddy field:
+  indigo ink for trust, turmeric for "in progress", paddy green for "ready", kumkum red for "missing/urgent".
+  Turmeric is a fill colour only; text on it is always ink (white on turmeric fails contrast).
+*/
+@theme {
+  --color-ink: #1f2a6b;
+  --color-ink-2: #3b4785;
+  --color-ink-3: #5d678f;
+  --color-turmeric: #e3a21a;
+  --color-turmeric-soft: #fbeccb;
+  --color-paddy: #2f7d4e;
+  --color-paddy-soft: #dcefe3;
+  --color-kumkum: #b3261e;
+  --color-kumkum-soft: #f8dedb;
+  --color-paper: #f5f6fa;
+  --color-card: #ffffff;
+  --color-line: #dadde9;
+  --color-text: #1b1e2e;
+
+  --font-display: 'Baloo 2', 'Baloo Tammudu 2', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+  --font-body: 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+
+  --radius-tile: 1.5rem;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: rgb(31 42 107 / 0.12);
+    text-size-adjust: 100%;
+  }
+  /* Nastaliq needs generous line-height or diacritics collide. */
+  html[lang='ur'] {
+    line-height: 2;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-turmeric);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+}
+
+@layer components {
+  /* Woven ikat band: the brand's one decorative device, a thin diamond weave under the header. */
+  .ikat-band {
+    height: 6px;
+    background-color: var(--color-ink);
+    background-image:
+      linear-gradient(135deg, transparent 37%, var(--color-turmeric) 37% 63%, transparent 63%),
+      linear-gradient(45deg, transparent 37%, var(--color-turmeric) 37% 63%, transparent 63%);
+    background-size: 12px 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------- Motion: responds to the person's action, one signature moment (the seal). ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes scan {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@layer components {
+  .anim-rise {
+    animation: rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .anim-pop {
+    animation: pop 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .press {
+    transition:
+      transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 200ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -12px rgb(31 42 107 / 0.35);
+    }
+  }
+  .seal-draw {
+    stroke-dasharray: 1 1;
+    animation: draw 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .seal-breathe {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: breathe 1.6s ease-in-out 2;
+  }
+  .scan-line {
+    position: absolute;
+    inset-inline: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-turmeric), transparent);
+    box-shadow: 0 0 16px 4px rgb(227 162 26 / 0.45);
+    animation: scan 1.4s ease-in-out infinite alternate;
+  }
+  .typing-dot {
+    animation: dot 1.2s ease-in-out infinite;
+  }
+  /* Ikat weave used once: the corner of the home hero. */
+  .ikat-weave {
+    background-image:
+      linear-gradient(135deg, transparent 40%, var(--color-turmeric) 40% 60%, transparent 60%),
+      linear-gradient(45deg, transparent 40%, rgb(255 255 255 / 0.55) 40% 60%, transparent 60%);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 100% 0%, #000 0 30%, transparent 72%);
+  }
+  dialog.sheet[open] {
+    animation: sheet-up 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  dialog.sheet[open]::backdrop {
+    animation: fade-in 240ms ease;
+  }
+  @media (min-width: 640px) {
+    dialog.sheet[open] {
+      animation: rise 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+  .vt-header {
+    view-transition-name: app-header;
+  }
+  .vt-nav {
+    view-transition-name: app-nav;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 150ms ease-in both vt-out;
+}
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scan-line,
+  .typing-dot {
+    animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "suraksha-setu-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SurakshaSetu LangGraph.js insurance agent (see ../SPEC.md)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.ts\"",
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:seed": "tsx scripts/db.ts seed",
+    "db:reset": "tsx scripts/db.ts reset",
+    "demo:docs": "tsx scripts/make-demo-docs.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.3",
+    "@langchain/groq": "^1.3.3",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/langgraph-checkpoint-postgres": "^1.2.0",
+    "@langchain/ollama": "^1.3.1",
+    "@qdrant/js-client-rest": "^1.20.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "fastembed": "^3.0.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "undici": "^7.30.5",
+    "tar": "^8.1.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
