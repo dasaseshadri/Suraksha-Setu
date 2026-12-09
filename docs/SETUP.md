@@ -78,7 +78,7 @@ The three question chips play recorded answers without any network or key.
 - **Two models run in parallel.** `show_ui` is NON_BLOCKING: the voice model keeps speaking while the UI model
   draws the panel. If a newer panel request arrives, the older answer is dropped.
 - **Numbers and dates never come from a model.** Amounts and deadlines are on hand-built cards from data
-  (`frontend/src/seed.ts`); generated panels and Didi's speech pass a guard (`frontend/src/live/guard.ts`).
+  (`frontend/src/data/seed.ts`); generated panels and Didi's speech pass a guard (`frontend/src/live/guard.ts`).
 - The Vite dev server proxies `/live/*` to `:8787`, so the browser stays same-origin (no CORS).
 
 ## 6. Configuration
@@ -97,11 +97,17 @@ The Live model, voice, prompts and tools are in `agent/live_config.py` and `agen
 
 | Path | What |
 |---|---|
-| `frontend/src/demo/` | Screens: `Landing`, `Home`, `Agent`; `useLive.ts` runs the Live session, `liveMap.ts` maps tool calls to screens |
-| `frontend/src/live/` | Live client: session, tool handlers, guard, mic worklet, status pill, consent sheet |
+| `frontend/vite.config.ts` | Dev server, `/live` proxy, and the page shell (there is no `index.html`; Vite boots `src/main.tsx`) |
+| `frontend/src/main.tsx`, `App.tsx` | Entry point and hash router |
+| `frontend/src/screens/` | `Landing`, `Home`, `Agent`, shared `visuals` |
+| `frontend/src/live/` | Live client: session, tool handlers, guard, mic worklet, status pill, consent sheet; `useLive.ts` runs the session, `liveMap.ts` maps tool calls to screens |
 | `frontend/src/a2ui/` | A2UI component catalog and the panel renderer |
-| `frontend/src/didi/` | Didi's face rig, look (toon shading, saree palette) and audio playback |
+| `frontend/src/didi/` | `DidiStage` (three.js scene), face rig, look (toon shading, saree palette), audio playback |
+| `frontend/src/i18n/` | Telugu/English toggle |
+| `frontend/src/data/` | Screen copy (`content.ts`), seed data (`seed.ts`), voice-clip lines |
+| `frontend/src/styles/` | Global, screen and Live CSS |
 | `frontend/public/assets/` | 3D model (`didi/didi_motion.glb`), expressions, recorded voice clips |
+| `frontend/tests/`, `scripts/` | JS unit tests; `make_voice.py` regenerates the voice clips |
 | `backend/app.py` | FastAPI: `/live/token`, `/live/ui`, `/live/health`, rate limits |
 | `agent/` | Live config + tools, UI generator, A2UI catalog, system prompts (`te`, `en`) |
 
@@ -111,7 +117,7 @@ Automated (all must pass before pushing):
 
 ```bash
 (cd backend && uv run python -m pytest -q)                          # backend + agent
-(cd frontend && npx tsc -b && node --test tools/*.test.mjs)         # types + JS unit tests
+(cd frontend && npx tsc -b && node --test tests/*.test.mjs)         # types + JS unit tests
 (cd frontend && npx vite build)                                     # production build
 ```
 

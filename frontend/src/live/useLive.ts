@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { createLiveSession, type LiveSession, type LiveState } from '../live/session';
-import type { LiveToolCall } from '../live/tools';
-import { hasLiveConsent } from '../live/LiveConsent';
+import { createLiveSession, type LiveSession, type LiveState } from './session';
+import type { LiveToolCall } from './tools';
+import { hasLiveConsent } from './LiveConsent';
 import { hush } from '../didi/voice';
-import { didi } from './DemoDidi';
+import { didi } from '../didi/DidiStage';
 import { viewFor, type QId } from './liveMap';
-import type { Lang } from './lang';
+import type { Lang } from '../i18n/lang';
 
 export function useLive(lang: Lang, onView: (v: QId | 'ui', call: LiveToolCall) => void) {
   const [state, setState] = useState<LiveState>({ kind: 'idle' });

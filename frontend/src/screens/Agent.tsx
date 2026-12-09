@@ -4,16 +4,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Camera, FileCheck2, Landmark, Mic } from 'lucide-react';
 import { hush, play, type Clip } from '../didi/voice';
-import { V } from '../content';
+import { V } from '../data/content';
 import type { Mood } from '../didi/face';
-import { didi } from './DemoDidi';
-import { useLang, useT } from './lang';
+import { didi } from '../didi/DidiStage';
+import { useLang, useT } from '../i18n/lang';
 import { CROP_TILES, Coins, DayStrip, Tiles } from './visuals';
 import { GenPanel, requestGen, type Gen } from '../a2ui/GenPanel';
 import { LivePill } from '../live/LivePill';
 import { LiveConsent } from '../live/LiveConsent';
-import { useLive } from './useLive';
-import type { QId } from './liveMap';
+import { useLive } from '../live/useLive';
+import type { QId } from '../live/liveMap';
 
 type T = ReturnType<typeof useT>;
 interface Answer {

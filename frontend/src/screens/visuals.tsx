@@ -2,7 +2,7 @@
 // money as a stack of coins, time as days you can count. Each one carries a speaker so it can be heard, not read.
 import { Check, CloudHail, CloudRain, Hand, Sun, Bug, X, Volume2, type LucideIcon } from 'lucide-react';
 import { play, type Clip } from '../didi/voice';
-import { useT } from './lang';
+import { useT } from '../i18n/lang';
 
 export interface Tile { icon: LucideIcon; te: string; en: string; ok: boolean }
 export const CROP_TILES: Tile[] = [

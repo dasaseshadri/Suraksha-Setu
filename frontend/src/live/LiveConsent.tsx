@@ -1,7 +1,6 @@
-import './live.css';
 import { useEffect, useId, useRef, type JSX, type MouseEvent, type SyntheticEvent } from 'react';
 import { Hand, Mic, ShieldCheck } from 'lucide-react';
-import { T } from '../content';
+import { T } from '../data/content';
 
 const CONSENT_KEY = 'ss.liveConsent';
 

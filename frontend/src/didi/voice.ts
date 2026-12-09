@@ -1,5 +1,5 @@
 // Didi's voice. Demo clips (and later Gemini Live audio) play through ONE analyser, which is what moves her mouth.
-import LINES from '../voice-lines.json';
+import LINES from '../data/voice-lines.json';
 
 export type Clip = keyof typeof LINES;
 

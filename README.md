@@ -8,12 +8,26 @@ questions by voice; a second model draws a matching on-screen panel while she ta
 
 ## Repository layout
 
-| Folder | What lives there |
-|---|---|
-| `frontend/` | React + Vite app: screens (`src/demo`), browser side of Live (`src/live`), A2UI renderer (`src/a2ui`), Didi's 3D face and voice (`src/didi`), assets (`public/`), JS tests (`tools/`) |
-| `backend/` | FastAPI server: `/live/token` (ephemeral Live token), `/live/ui` (A2UI panel), `/live/health`; tests |
-| `agent/` | The agentic layer (Python package): voice-model config and tools (`live_config.py`), UI model (`ui_gen.py`, Groq first, Gemini fallback), A2UI catalog, system prompts (`prompts/`) |
-| `docs/` | Documentation: assets and licences (`ASSETS.md`), design specs and plans |
+```
+frontend/                 React + Vite app (no HTML file: vite.config.ts boots src/main.tsx)
+  src/
+    main.tsx, App.tsx     entry point and hash router (#/, #/home, #/didi)
+    screens/              Landing, Home, Agent + shared visuals
+    didi/                 3D Didi: stage (three.js), face rig, look, audio playback
+    live/                 Gemini Live client: session, tools, guard, mic, useLive hook, tool-call → screen map
+    a2ui/                 A2UI catalog and panel renderer
+    i18n/                 Telugu/English toggle
+    data/                 copy (content.ts), family/policy seed data, voice-clip lines
+    styles/               global, screen and Live CSS
+  public/assets/          3D model, expressions, recorded voice clips
+  tests/                  JS unit tests (node --test)
+  scripts/                make_voice.py (regenerates the voice clips)
+backend/                  FastAPI: /live/token, /live/ui, /live/health; pytest tests
+agent/                    agentic layer (Python): Live config + tools, UI model (Groq, Gemini fallback),
+                          A2UI catalog, system prompts
+docs/                     README.md (index), SETUP.md, ASSETS.md, product/ (spec, decisions),
+                          design/ (Live + A2UI specs), didi/ (3D avatar guides, tech debt)
+```
 
 ## How it works
 
@@ -45,7 +59,7 @@ Telugu/English toggle in the header.
 
 ```bash
 (cd backend && uv run python -m pytest -q)
-(cd frontend && npx tsc -b && node --test tools/*.test.mjs)
+(cd frontend && npx tsc -b && node --test tests/*.test.mjs && npx vite build)
 ```
 
 All Telugu is a machine draft and needs a native speaker's review. Assets and licences: `docs/ASSETS.md`.

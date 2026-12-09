@@ -1,7 +1,6 @@
-import './live.css';
 import type { JSX } from 'react';
 import { AudioLines, CircleAlert, Loader, Mic, MoonStar, RefreshCw, TimerOff, WifiOff, type LucideIcon } from 'lucide-react';
-import { T } from '../content';
+import { T } from '../data/content';
 import type { LiveState } from './session';
 
 type PillView = { icon: LucideIcon; text: string; spin?: boolean; live?: boolean };

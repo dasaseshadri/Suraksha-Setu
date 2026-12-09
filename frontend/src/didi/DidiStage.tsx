@@ -4,9 +4,9 @@
 import { useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { levels, speaking, type Levels } from '../didi/voice';
-import { createFace, lerp, toward, type Mood, type Recipe } from '../didi/face';
-import { applyLook } from '../didi/look';
+import { levels, speaking, type Levels } from './voice';
+import { createFace, lerp, toward, type Mood, type Recipe } from './face';
+import { applyLook } from './look';
 
 export type Span = 'full' | 'knee' | 'waist' | 'head' | 'bust';
 /** World span [bottom, top] in metres that fills the slot height, and the lens fov (study §3). */
@@ -69,7 +69,7 @@ const readSlot = (el: HTMLElement): Frame | null => {
 const mix = (a: Frame, b: Frame, t: number): Frame =>
   Object.fromEntries(Object.keys(a).map(k => [k, lerp(a[k as keyof Frame], b[k as keyof Frame], t)])) as Frame;
 
-export function DemoDidi() {
+export function DidiStage() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let alive = true;

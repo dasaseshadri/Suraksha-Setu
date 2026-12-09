@@ -2,11 +2,11 @@
 // The header is the saree's top border (anchu): maroon, zari lines, brand, sample badge, language switch.
 import { useEffect, useState } from 'react';
 import { ArrowLeft, House } from 'lucide-react';
-import { DemoDidi } from './DemoDidi';
-import { Landing } from './Landing';
-import { Home } from './Home';
-import { Agent } from './Agent';
-import { LangProvider, LangToggle, useT } from './lang';
+import { DidiStage } from './didi/DidiStage';
+import { Landing } from './screens/Landing';
+import { Home } from './screens/Home';
+import { Agent } from './screens/Agent';
+import { LangProvider, LangToggle, useT } from './i18n/lang';
 
 const route = () => { const [path, query = ''] = location.hash.slice(1).split('?'); return { path: path || '/', q: new URLSearchParams(query).get('q') ?? undefined }; };
 
@@ -31,11 +31,11 @@ function Shell() {
         <LangToggle />
       </header>
       {r.path === '/home' ? <Home go={go} /> : r.path === '/didi' ? <Agent key={r.q ?? ''} initial={r.q} /> : <Landing go={go} />}
-      <DemoDidi />
+      <DidiStage />
     </div>
   );
 }
 
-export function DemoApp() {
+export function App() {
   return <LangProvider><Shell /></LangProvider>;
 }

@@ -2,9 +2,9 @@
 // Money and dates leave this file only as ⟦card:…⟧ tokens, so a number reaches the family on a card and never through the model.
 // Everything the model sends is untrusted: arguments are checked against closed enums and nothing else steers the app.
 import type { Mood } from '../didi/face';
-import type { FnId } from '../content';
-import { T } from '../content';
-import { POLICIES } from '../seed';
+import type { FnId } from '../data/content';
+import { T } from '../data/content';
+import { POLICIES } from '../data/seed';
 
 export type LiveToolCall = { name: 'show_card'; card: string } | { name: 'open_page'; page: FnId }
   | { name: 'show_ui'; what: string; facts: string[] };   // A2UI spike

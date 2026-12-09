@@ -1,4 +1,4 @@
-import type { LiveToolCall } from '../live/tools';
+import type { LiveToolCall } from './tools';
 
 export type QId = 'covered' | 'deadline' | 'dates';
 

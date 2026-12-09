@@ -1,7 +1,7 @@
-// node --test tools/liveMap.test.mjs   (Node 24 strips the types from liveMap.ts itself)
+// node --test tests/liveMap.test.mjs   (Node 24 strips the types from liveMap.ts itself)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { viewFor } from '../src/demo/liveMap.ts';
+import { viewFor } from '../src/live/liveMap.ts';
 
 test('card tokens pick the hand-built answer', () => {
   assert.equal(viewFor({ name: 'show_card', card: '⟦card:policy.crop⟧' }), 'covered');

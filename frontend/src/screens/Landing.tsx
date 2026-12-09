@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, FileText, MessageSquare, School, Smartphone, Volume2 } from 'lucide-react';
 import { play } from '../didi/voice';
 import type { Mood } from '../didi/face';
-import { didi, type Span } from './DemoDidi';
-import { useT } from './lang';
+import { didi, type Span } from '../didi/DidiStage';
+import { useT } from '../i18n/lang';
 import { CROP_TILES, Coins, DayStrip, Ikat, Tiles } from './visuals';
 
 interface Chapter { span: Span; mood: Mood; yaw: number }

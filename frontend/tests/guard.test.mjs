@@ -1,4 +1,4 @@
-// node --test tools/guard.test.mjs   (Node 24 strips the types from guard.ts itself; no framework needed)
+// node --test tests/guard.test.mjs   (Node 24 strips the types from guard.ts itself; no framework needed)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { check } from '../src/live/guard.ts';

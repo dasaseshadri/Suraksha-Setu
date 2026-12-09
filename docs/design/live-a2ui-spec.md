@@ -19,7 +19,7 @@ through the model (the existing card-token and guard rules stay).
   covered / deadline / dates, paper passage included; `show_ui` shows a generated A2UI panel for anything else.
 
 ## Design
-- **Where:** `src/demo/Agent.tsx` only gains Live; a new `src/demo/useLive.ts` hook wraps `createLiveSession`
+- **Where:** `src/screens/Agent.tsx` only gains Live; a new `src/live/useLive.ts` hook wraps `createLiveSession`
   so Agent stays under 400 lines.
 - **Speak button** = start/stop Live (consent sheet first time, reusing `LiveConsent`), status from `LivePill`.
 - **Hooks → screen:**
@@ -37,7 +37,7 @@ through the model (the existing card-token and guard rules stay).
 - **Style:** A2UI panel and pill restyled to pattu tokens in `screens.css`.
 
 ## Verification
-`npx tsc -b` exit 0; `node --test tools/guard.test.mjs` passes; token server up; in a real browser: Live connects,
+`npx tsc -b` exit 0; `node --test tests/guard.test.mjs` passes; token server up; in a real browser: Live connects,
 a spoken question about crop cover shows the covered answer, an off-script question shows an A2UI panel while
 Didi is still speaking; screenshots at desktop and 390px. Real mic + Telugu speech needs the user's own test.
 

@@ -4,8 +4,8 @@
 import { FunctionResponseScheduling, GoogleGenAI, type FunctionCall, type FunctionResponse, type LiveServerContent, type LiveServerMessage, type Session } from '@google/genai';
 import type { Mood } from '../didi/face';
 import { flushPcm, initAudio, pcmRemaining, play, pushPcm } from '../didi/voice';
-import { V } from '../content';
-import { FAMILY, POLICIES } from '../seed';
+import { V } from '../data/content';
+import { FAMILY, POLICIES } from '../data/seed';
 import { check } from './guard';
 import { getMicStream, startMic, type Mic } from './mic-worklet';
 import { createToolbox, isNonBlocking, type LiveToolCall, type ToolResult } from './tools';

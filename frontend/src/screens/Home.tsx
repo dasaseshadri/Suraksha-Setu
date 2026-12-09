@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CalendarDays, FileText, ShieldCheck, Siren, Upload, Volume2, type LucideIcon } from 'lucide-react';
 import { play } from '../didi/voice';
-import { didi } from './DemoDidi';
-import { useT } from './lang';
+import { didi } from '../didi/DidiStage';
+import { useT } from '../i18n/lang';
 import { CROP_TILES, Ikat, Tiles } from './visuals';
 
 type T = ReturnType<typeof useT>;

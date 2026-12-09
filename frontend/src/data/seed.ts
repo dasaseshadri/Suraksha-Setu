@@ -1,7 +1,7 @@
 // SYNTHETIC sample family for the prototype. Not real people, not Trust-approved content (PRODUCT.md "Evidence on hand").
 // Scheme facts are simplified from public scheme rules and must be checked before any real use.
 import { Milk, HeartPulse, ShieldPlus, Sprout, UserRound, type LucideIcon } from 'lucide-react';
-import type { Clip } from './didi/voice';
+import type { Clip } from '../didi/voice';
 
 export type PolicyId = 'crop' | 'life' | 'accident' | 'health' | 'livestock';
 export type Status = 'active' | 'lapsed' | 'renewSoon';
