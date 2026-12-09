@@ -1,0 +1,19 @@
+[project]
+name = "didi-live-token-server"
+version = "0.1.0"
+description = "Throwaway practice server that issues Gemini Live ephemeral tokens"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "google-genai",
+    "python-dotenv",
+    "httpx",
+    "a2ui-agent-sdk==0.13.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = [".."]  # repo root, so `backend` and `agent` import as packages

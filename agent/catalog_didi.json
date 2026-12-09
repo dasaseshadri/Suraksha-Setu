@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://suraksha.local/catalogs/didi/v1.json",
+  "catalogId": "https://suraksha.local/catalogs/didi/v1.json",
+  "protocolVersion": "1.0",
+  "title": "Didi panel catalog",
+  "description": "Interactive components Didi's side panel can render.",
+  "instructions": "Every surface has exactly one root component with id \"root\", and it is a Panel. Put two to four varied cards inside it (mix CoverageGrid, Checklist, Steps, InfoCard, ContactCard, or ActionChips as appropriate). Use the exact language requested by the prompt (Telugu or English). Never write digits, amounts of money, dates, deadlines, durations or policy numbers in any text: the app shows those itself on its own cards. Never say a claim will be approved, never recommend buying a policy, and never say someone is eligible.",
+  "components": {
+    "Panel": {
+      "type": "object",
+      "description": "The root of every surface: a titled panel that stacks its cards vertically.",
+      "properties": {
+        "component": { "const": "Panel" },
+        "title": { "type": "string", "description": "Short heading, at most six words." },
+        "children": { "$ref": "common_types.json#/$defs/ChildList" }
+      },
+      "required": ["component", "title", "children"]
+    },
+    "InfoCard": {
+      "type": "object",
+      "description": "A short explanation or caution: one heading and one or two plain sentences.",
+      "properties": {
+        "component": { "const": "InfoCard" },
+        "title": { "type": "string" },
+        "body": { "type": "string", "description": "One or two short sentences." },
+        "tone": { "type": "string", "enum": ["info", "reassure", "caution"], "default": "info" }
+      },
+      "required": ["component", "title", "body"]
+    },
+    "Checklist": {
+      "type": "object",
+      "description": "Interactive checkable items the family must gather or bring, such as documents. Two to six items.",
+      "properties": {
+        "component": { "const": "Checklist" },
+        "title": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 6 }
+      },
+      "required": ["component", "title", "items"]
+    },
+    "Steps": {
+      "type": "object",
+      "description": "An interactive ordered procedure, such as how to start a claim. Two to six steps, each one short action.",
+      "properties": {
+        "component": { "const": "Steps" },
+        "title": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 6 }
+      },
+      "required": ["component", "title", "steps"]
+    },
+    "CoverageGrid": {
+      "type": "object",
+      "description": "Visual comparison of what is covered versus what is not covered.",
+      "properties": {
+        "component": { "const": "CoverageGrid" },
+        "title": { "type": "string" },
+        "covered": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 6 },
+        "notCovered": { "type": "array", "items": { "type": "string" }, "minItems": 0, "maxItems": 6 }
+      },
+      "required": ["component", "title", "covered"]
+    },
+    "ContactCard": {
+      "type": "object",
+      "description": "Who to contact next (bank branch, Trust volunteer, hospital desk, or helpline) and what to ask.",
+      "properties": {
+        "component": { "const": "ContactCard" },
+        "title": { "type": "string" },
+        "who": { "type": "string", "description": "Role or office name, no phone digits." },
+        "note": { "type": "string", "description": "What to carry or ask when meeting them." }
+      },
+      "required": ["component", "title", "who", "note"]
+    },
+    "ActionChips": {
+      "type": "object",
+      "description": "One to three short follow-up questions the family can tap to ask Didi next.",
+      "properties": {
+        "component": { "const": "ActionChips" },
+        "title": { "type": "string" },
+        "prompts": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 3 }
+      },
+      "required": ["component", "title", "prompts"]
+    }
+  },
+  "functions": {},
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        { "$ref": "#/components/Panel" },
+        { "$ref": "#/components/InfoCard" },
+        { "$ref": "#/components/Checklist" },
+        { "$ref": "#/components/Steps" },
+        { "$ref": "#/components/CoverageGrid" },
+        { "$ref": "#/components/ContactCard" },
+        { "$ref": "#/components/ActionChips" }
+      ]
+    }
+  }
+}

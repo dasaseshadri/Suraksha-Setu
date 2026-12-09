@@ -1,0 +1,88 @@
+{
+ "_schema": "ARKit weights 0-1; keys without Left/Right apply to both sides; head = bone rotation in degrees (roll + = tilt to her left, pitch + = chin down, yaw + = turn to her left); nod = one pitch dip of `pitch` deg over `seconds` and back",
+ "_note": "Tier A 2026-12-08: smile family roughly halved and no teeth at rest (the Rain shapes carry STYLE_GAIN up to 1.8x in build_rain.py); brows/frown brought to readable-not-theatrical. Previous values: expressions.prev.json.",
+ "neutral": {
+  "mouthSmile": 0.06
+ },
+ "happy": {
+  "mouthSmile": 0.42,
+  "cheekSquint": 0.3,
+  "eyeSquint": 0.15,
+  "browOuterUp": 0.12,
+  "head": {
+   "roll": 3
+  }
+ },
+ "reassure": {
+  "mouthSmile": 0.3,
+  "cheekSquint": 0.18,
+  "browInnerUp": 0.35,
+  "eyeSquint": 0.1,
+  "eyeBlink": 0.12,
+  "head": {
+   "roll": 4,
+   "nod": {
+    "pitch": 4,
+    "seconds": 0.8
+   }
+  }
+ },
+ "think": {
+  "browOuterUpLeft": 0.45,
+  "browInnerUp": 0.15,
+  "browDownRight": 0.12,
+  "eyeLookUp": 0.5,
+  "eyeLookOutLeft": 0.3,
+  "eyeLookInRight": 0.3,
+  "mouthPress": 0.2,
+  "mouthLeft": 0.22,
+  "head": {
+   "roll": 6,
+   "yaw": 8
+  }
+ },
+ "concern": {
+  "browInnerUp": 0.45,
+  "browDown": 0.1,
+  "eyeSquint": 0.12,
+  "mouthFrown": 0.2,
+  "mouthPress": 0.15,
+  "head": {
+   "roll": 6,
+   "pitch": 3
+  }
+ },
+ "worried": {
+  "browInnerUp": 0.6,
+  "browDown": 0.06,
+  "eyeWide": 0.35,
+  "eyeLookDown": 0.05,
+  "mouthFrown": 0.3,
+  "mouthRollLower": 0.12,
+  "head": {
+   "pitch": 4
+  }
+ },
+ "sorry": {
+  "browInnerUp": 0.55,
+  "eyeBlink": 0.25,
+  "eyeLookDown": 0.45,
+  "mouthFrown": 0.35,
+  "mouthRollLower": 0.2,
+  "mouthShrugLower": 0.2,
+  "head": {
+   "roll": 4,
+   "pitch": 9
+  }
+ },
+ "listening": {
+  "mouthSmile": 0.15,
+  "browInnerUp": 0.15,
+  "browOuterUp": 0.12,
+  "eyeWide": 0.1,
+  "head": {
+   "roll": 7,
+   "pitch": -2
+  }
+ }
+}

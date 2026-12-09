@@ -155,3 +155,23 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Suraksha prototype (frontend/backend/agent)
+pnpm-debug.log*
+node_modules
+dist-ssr
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.agy-delegate/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+.playwright-mcp/
