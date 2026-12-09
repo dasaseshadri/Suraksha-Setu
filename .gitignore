@@ -178,3 +178,8 @@ __pycache__/
 
 # Local-only folders next to the code (never pushed)
 _archive/
+
+# Local data layer: lives outside the repo by default; ignored in case SURAKSHA_DATA_DIR points inside it
+suraksha.db
+suraksha.db-*
+suraksha-data/

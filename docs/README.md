@@ -9,6 +9,7 @@ Start with **[SETUP.md](SETUP.md)** to run the prototype.
 | [product/PRODUCT.md](product/PRODUCT.md) | You need the product spec: users, flows, guardrails, design tokens, what "done" means |
 | [product/avatar-decisions.md](product/avatar-decisions.md) | Changing how the avatar behaves; the **Decision** lines are the source of truth |
 | [design/live-a2ui-spec.md](design/live-a2ui-spec.md) | Changing the Agent screen: Live + A2UI design, parallel voice/UI models |
+| [design/data-layer-spec.md](design/data-layer-spec.md) | Touching the local database, file store or volunteer sign-in; the sample dataset |
 | [design/gemini-live-spec.md](design/gemini-live-spec.md) | Touching the Gemini Live session: tokens, config, tools, session limits |
 | [didi/app-integration.md](didi/app-integration.md) | Driving Didi from code: body loops, face shapes, emotion, lip sync |
 | [didi/presentation-guide.md](didi/presentation-guide.md) | Framing Didi on a screen: camera, crop, lighting per layout |

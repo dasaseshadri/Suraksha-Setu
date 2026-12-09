@@ -90,6 +90,9 @@ The three question chips play recorded answers without any network or key.
 | `GROQ_UI_MODEL` | `openai/gpt-oss-120b` | Groq model for panels (`qwen/qwen3.8-27b`, `openai/gpt-oss-20b` also work) |
 | `UI_MODEL` | `gemini-3.5-flash` | Gemini model for panels when there is no Groq key |
 | `SURAKSHA_ENV_FILE` | `<repo>/.env` | Where the backend reads keys from |
+| `SURAKSHA_DATA_DIR` | `%LOCALAPPDATA%\SurakshaSaathi` (Windows), `~/.local/share/suraksha-saathi` | Where the local database and files live. Keep it outside OneDrive. |
+| `SURAKSHA_SEED_SAMPLE` | on | `0` stops the 33 sample users loading into an empty database |
+| `SURAKSHA_SESSION_SECRET` | random per run | Signs the dummy volunteer cookie; unset means a restart signs everyone out |
 
 The Live model, voice, prompts and tools are in `agent/live_config.py` and `agent/prompts/`.
 
@@ -109,6 +112,7 @@ The Live model, voice, prompts and tools are in `agent/live_config.py` and `agen
 | `frontend/public/assets/` | 3D model (`didi/didi_motion.glb`), expressions, recorded voice clips |
 | `frontend/tests/`, `scripts/` | JS unit tests; `make_voice.py` regenerates the voice clips |
 | `backend/app.py` | FastAPI: `/live/token`, `/live/ui`, `/live/health`, rate limits |
+| `backend/db/`, `storage.py`, `auth.py`, `config.py` | Local data layer: SQLite schema and migrations, sample seed, file store, dummy volunteer sign-in. See [design/data-layer-spec.md](design/data-layer-spec.md) |
 | `agent/` | Live config + tools, UI generator, A2UI catalog, system prompts (`te`, `en`) |
 
 ## 8. Testing

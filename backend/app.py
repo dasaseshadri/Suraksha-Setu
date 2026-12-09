@@ -14,6 +14,7 @@ from typing import Annotated, Literal
 
 from agent import ui_gen
 from agent.live_config import MODEL, config_ladder_for
+from backend import auth
 from dotenv import load_dotenv
 from fastapi import Body, FastAPI
 from fastapi.responses import JSONResponse
@@ -28,6 +29,7 @@ DEFAULT_ENV_FILE = str(Path(__file__).resolve().parent.parent / ".env")  # repo-
 MAX_TOKENS_PER_MINUTE = 6
 
 app = FastAPI(title="didi live token server")
+app.include_router(auth.router)  # volunteer sign-in (dummy) + scoping; the local database is created on first use
 
 _hits: deque[float] = deque()
 _hits_lock = threading.Lock()
