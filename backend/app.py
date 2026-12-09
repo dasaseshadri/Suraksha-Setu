@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 
 from agent import ui_gen
 from agent.live_config import MODEL, config_ladder_for
-from backend import auth
+from backend import auth, documents, families
 from dotenv import load_dotenv
 from fastapi import Body, FastAPI
 from fastapi.responses import JSONResponse
@@ -30,6 +30,8 @@ MAX_TOKENS_PER_MINUTE = 6
 
 app = FastAPI(title="didi live token server")
 app.include_router(auth.router)  # volunteer sign-in (dummy) + scoping; the local database is created on first use
+app.include_router(families.router)
+app.include_router(documents.router)
 
 _hits: deque[float] = deque()
 _hits_lock = threading.Lock()

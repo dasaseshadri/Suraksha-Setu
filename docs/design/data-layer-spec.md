@@ -84,3 +84,26 @@ so ids do not leak) and a `denied` row in `audit_logs`. Tests prove volunteer A 
 - Differences from the reviewed Postgres sample script: `reminders` and `r2_object_key` are removed (SMS and reminders
   are out of scope, storage is local); members, nominees, consents, file metadata, claim deadlines and agent data are added;
   Tamil is allowed as a language.
+
+## Volunteer API (Phase 2)
+
+The routes are thin wrappers: every write is a plain function in `backend/ops.py` (`edit_family`, `add_member`, `edit_member`, `edit_policy`, `verify_policy`, `set_task_status`, `add_document`, `attach_file`, `read_document`). Each validates, writes and audits, checks that the actor is the assigned volunteer, and takes `via=` (the audit detail gets `{"via": "agent"}` when the agent calls it). Pure rules (`policy_status`, `today`, `REASONS`, `RENEWAL_WINDOW_DAYS`) are in `backend/domain.py` with no FastAPI import.
+
+All routes need the volunteer cookie (401 otherwise) and only reach the signed-in volunteer's own families (404 otherwise,
+plus a `denied` audit row). Every edit writes an audit row with the changed fields.
+
+| Route | What it does |
+|---|---|
+| `GET /api/families` | The beneficiaries table: `totals` (beneficiaries, needing action, lapsed policies, renewals due in 30 days), `facets` (villages, languages, policy types present), `matching`, and the page of `families`. Filters: `q` (name or village), `reason` (`needs_action`, `none`, or one reason), `village`, `language`, `policy_type`. Sort: `sort` (`priority` default = needing action first, `name`, `village`, `policies`, `next_renewal`) and `descending`. Paging: `limit` (default 25, max 200) and `offset`. Totals and facets always cover all of the volunteer's beneficiaries, whatever the filter. Reasons, most urgent first: `deadline_running`, `lapsed`, `renewal_due` (within 30 days), `visit_task`, `unreviewed`. |
+| `GET /api/families/{id}` | The family record: reasons, members, policies (with derived status), documents, visit tasks, claims, consent. |
+| `PATCH /api/families/{id}` | Village, preferred language. |
+| `POST /api/families/{id}/members`, `PATCH .../members/{mid}` | Add a member (never `self`), edit name / birth year. |
+| `PATCH .../policies/{pid}` | Nominee (must be a member of the family), renewal date, sum insured, premium. Resets the policy to `unreviewed`. |
+| `POST .../policies/{pid}/verify` | Marks the policy `reviewed` by the signed-in volunteer, now. |
+| `PATCH .../tasks/{tid}` | Visit task status. |
+| `POST .../documents?policy_id=&document_type=&filename=` | Upload a new document: the request body is the raw file (not multipart). |
+| `PUT .../documents/{did}/file` | Attach (or replace) the file of an existing record. |
+| `GET .../documents/{did}/file` | The file, inline, with its detected type and `nosniff`. |
+
+Upload limits and type checks are the file store's (10 MB; PDF, JPEG or PNG by magic bytes): 413 too large, 415 unsupported
+type, 400 empty. There is no delete yet.

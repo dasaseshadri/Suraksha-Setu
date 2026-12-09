@@ -183,3 +183,9 @@ _archive/
 suraksha.db
 suraksha.db-*
 suraksha-data/
+
+# Impeccable design tooling: briefs (surfaces/) are kept, generated review output is not
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/mocks/

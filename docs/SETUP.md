@@ -51,6 +51,7 @@ Open in the browser:
 | http://127.0.0.1:5192/#/ | Landing |
 | http://127.0.0.1:5192/#/home | Family home |
 | http://127.0.0.1:5192/#/didi | Agent screen: talk to Didi (Live + A2UI) |
+| http://127.0.0.1:5192/#/volunteer | Volunteer dashboard: pick a sample volunteer, then a filterable table of that volunteer's beneficiaries, with each one's records and documents |
 
 On the Agent screen press **మాట్లాడండి / Speak**, accept the one-time consent sheet, allow the microphone, and talk.
 The three question chips play recorded answers without any network or key.
@@ -79,7 +80,7 @@ The three question chips play recorded answers without any network or key.
   draws the panel. If a newer panel request arrives, the older answer is dropped.
 - **Numbers and dates never come from a model.** Amounts and deadlines are on hand-built cards from data
   (`frontend/src/data/seed.ts`); generated panels and Didi's speech pass a guard (`frontend/src/live/guard.ts`).
-- The Vite dev server proxies `/live/*` to `:8787`, so the browser stays same-origin (no CORS).
+- The Vite dev server proxies `/live/*` and `/api/*` to `:8787`, so the browser stays same-origin (no CORS). If an older backend is still running on `:8787`, `/api` answers 404: stop it and start the current one.
 
 ## 6. Configuration
 
@@ -112,6 +113,9 @@ The Live model, voice, prompts and tools are in `agent/live_config.py` and `agen
 | `frontend/public/assets/` | 3D model (`didi/didi_motion.glb`), expressions, recorded voice clips |
 | `frontend/tests/`, `scripts/` | JS unit tests; `make_voice.py` regenerates the voice clips |
 | `backend/app.py` | FastAPI: `/live/token`, `/live/ui`, `/live/health`, rate limits |
+| `backend/families.py`, `documents.py` | Volunteer API (thin routes): beneficiaries table with totals/filters/sort/paging, record, edits, document upload/attach/download |
+| `backend/ops.py`, `domain.py` | The record-changing functions (shared with the agent tools) and the pure rules they use |
+| `frontend/src/screens/volunteer/` | Volunteer dashboard (sign-in picker, beneficiaries table, beneficiary page); styles in `styles/volunteer.css` |
 | `backend/db/`, `storage.py`, `auth.py`, `config.py` | Local data layer: SQLite schema and migrations, sample seed, file store, dummy volunteer sign-in. See [design/data-layer-spec.md](design/data-layer-spec.md) |
 | `agent/` | Live config + tools, UI generator, A2UI catalog, system prompts (`te`, `en`) |
 

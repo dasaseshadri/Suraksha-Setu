@@ -46,6 +46,6 @@ export default defineConfig({
     port: 5192,
     strictPort: true,
     // backend (FastAPI on :8787): keeps the browser same-origin, so no CORS and no key in the browser.
-    proxy: { '/live': 'http://127.0.0.1:8787' },
+    proxy: { '/live': 'http://127.0.0.1:8787', '/api': 'http://127.0.0.1:8787' },
   },
 })
